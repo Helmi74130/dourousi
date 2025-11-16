@@ -1,402 +1,774 @@
-:root {
-  /* Couleurs de la marque */
-  --color-primary: var(--dourousi-color-main); /* Bleu vibrant (changez-le pour votre marque) */
-  --color-primary-dark: var(--dourousi-color-secondary);
-  --color-primary-light: var(--dourousi-color-secondary);
-  
-  /* Couleurs de fond et de texte */
-  --color-background: #f8f9fa; /* Gris très clair */
-  --color-surface: #ffffff; /* Blanc pour les cartes/contenu */
-  --color-text-dark: #343a40;
-  --color-text-light: #6c757d;
-  
-  /* Ombres */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
+/*
+==========================================
+DOUROUSI 2.0 - MINIMAL ULTRA-CLEAN LAYOUT
+Modern 2026 Minimalist Design
+==========================================
+*/
 
-  /* Espacement */
-  --spacing-unit: 1rem; /* 16px */
-  --border-radius: 8px;
+/* ========================================
+   1. VARIABLES & RESET
+======================================== */
+
+.dourousi-minimal-layout {
+  --minimal-primary: #0F172A;
+  --minimal-secondary: #475569;
+  --minimal-accent: #2563EB;
+  --minimal-accent-hover: #1D4ED8;
+  --minimal-bg: #FFFFFF;
+  --minimal-bg-alt: #F8FAFC;
+  --minimal-border: #E2E8F0;
+  --minimal-border-light: #F1F5F9;
+
+  --minimal-text-primary: #0F172A;
+  --minimal-text-secondary: #64748B;
+  --minimal-text-muted: #94A3B8;
+
+  --minimal-radius-sm: 8px;
+  --minimal-radius-md: 12px;
+  --minimal-radius-lg: 16px;
+
+  --minimal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --minimal-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --minimal-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  --minimal-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-
-/* Styles pour le lecteur audio Plyr */
-.plyr--audio {
-  --plyr-control-icon-size: 30px;
-  /* taille des icônes */
-  --plyr-color-main: var(--dourousi-color-secondary);
-  /* couleur accent (progress, boutons actifs, etc.) */
-  --plyr-audio-controls-background: var(--dourousi-color-background);
-  --plyr-audio-control-color: var(--dourousi-color-text-audio);
+.dourousi-minimal-layout *,
+.dourousi-minimal-layout *::before,
+.dourousi-minimal-layout *::after {
+  box-sizing: border-box;
 }
 
-/* Base pour une meilleure accessibilité et lisibilité */
-.dourousi-course {
-  max-width: 1200px;
+/* ========================================
+   2. CONTAINER & LAYOUT
+======================================== */
+
+.minimal-container {
+  max-width: 800px;
   margin: 0 auto;
-  padding: var(--spacing-unit) calc(var(--spacing-unit) * 1.5);
-  color: var(--color-text-dark);
+  padding: 0 1.5rem 4rem;
 }
 
-.wii-content-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--spacing-unit) * 3); /* Espacement général entre les sections */
+@media (min-width: 768px) {
+  .minimal-container {
+    padding: 0 2rem 6rem;
+  }
 }
 
-h1, h2, h3 {
-  color: var(--color-primary-dark);
+/* ========================================
+   3. HERO SECTION
+======================================== */
+
+.minimal-hero {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--minimal-border-light);
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .minimal-hero {
+    padding: 6rem 0 4rem;
+    margin-bottom: 4rem;
+  }
+}
+
+/* Breadcrumb / Meta Top */
+.minimal-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--minimal-text-secondary);
+}
+
+.minimal-meta-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background: var(--minimal-bg-alt);
+  border: 1px solid var(--minimal-border);
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--minimal-text-primary);
+  transition: var(--minimal-transition);
+}
+
+.minimal-meta-tag:hover {
+  border-color: var(--minimal-accent);
+  color: var(--minimal-accent);
+}
+
+.minimal-separator {
+  color: var(--minimal-text-muted);
+}
+
+.minimal-duration {
+  font-weight: 500;
+}
+
+/* Title */
+.minimal-title {
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--minimal-primary);
+  margin: 0 0 1.5rem 0;
 }
 
-/* Boutons de base */
-.wii-btn {
+/* Lead Text / Excerpt */
+.minimal-lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--minimal-text-secondary);
+  margin: 0 0 2.5rem 0;
+  max-width: 48rem;
+}
+
+/* Meta Grid */
+.minimal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.minimal-meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+  background: var(--minimal-bg-alt);
+  border: 1px solid var(--minimal-border-light);
+  border-radius: var(--minimal-radius-md);
+  transition: var(--minimal-transition);
+}
+
+.minimal-meta-card:hover {
+  background: var(--minimal-bg);
+  border-color: var(--minimal-border);
+}
+
+.minimal-meta-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--minimal-text-muted);
+}
+
+.minimal-meta-value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--minimal-text-primary);
+}
+
+/* Actions */
+.minimal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.minimal-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  border-radius: var(--border-radius);
-  text-decoration: none;
+  font-size: 0.9375rem;
   font-weight: 600;
-  transition: all 0.3s ease;
+  border-radius: var(--minimal-radius-md);
+  text-decoration: none;
+  transition: var(--minimal-transition);
   cursor: pointer;
-  border: 1px solid transparent;
-}
-.wii-course-hero {
-  display: flex;
-  flex-direction: column; /* Par défaut: Image puis Détails */
-  gap: calc(var(--spacing-unit) * 3);
-  padding: calc(var(--spacing-unit) * 2) 0;
-  border-bottom: 2px solid #eee;
+  border: none;
 }
 
-@media (min-width: 992px) {
-  .wii-course-hero {
-    flex-direction: row; /* Sur grand écran: Colonnes côte à côte */
-    align-items: center;
-  }
+.minimal-btn svg {
+  flex-shrink: 0;
 }
 
-.wii-course-details {
-  flex: 1;
-  order: 2; /* Les détails passent à droite sur desktop */
+.minimal-btn-primary {
+  background: var(--minimal-primary);
+  color: white;
 }
 
-.wii-course-thumbnail-container {
-  flex: 0 0 40%; /* L'image prend 40% de la largeur sur desktop */
-  max-width: 400px;
-  order: 1; /* L'image passe à gauche sur desktop */
-  box-shadow: var(--shadow-md);
-  border-radius: var(--border-radius);
+.minimal-btn-primary:hover {
+  background: var(--minimal-secondary);
+  transform: translateY(-1px);
+  box-shadow: var(--minimal-shadow-md);
+}
+
+.minimal-btn-secondary {
+  background: var(--minimal-bg);
+  color: var(--minimal-text-primary);
+  border: 1px solid var(--minimal-border);
+}
+
+.minimal-btn-secondary:hover {
+  border-color: var(--minimal-primary);
+  background: var(--minimal-bg-alt);
+}
+
+/* ========================================
+   4. FEATURED IMAGE
+======================================== */
+
+.minimal-featured-image {
+  margin-bottom: 3rem;
+  border-radius: var(--minimal-radius-lg);
   overflow: hidden;
+  box-shadow: var(--minimal-shadow-lg);
 }
 
-.wii-course-thumbnail-container img {
-  display: block;
+.minimal-featured-image img {
   width: 100%;
   height: auto;
-  object-fit: cover;
+  display: block;
 }
 
-/* Tags de Méta */
-.course-meta-tags {
+/* ========================================
+   5. AUDIO SECTION
+======================================== */
+
+.minimal-audio-section {
+  margin-bottom: 4rem;
+}
+
+/* Progress Wrap */
+.minimal-progress-wrap {
+  padding: 1.5rem;
+  background: var(--minimal-bg-alt);
+  border: 1px solid var(--minimal-border-light);
+  border-radius: var(--minimal-radius-md);
+  margin-bottom: 1.5rem;
+}
+
+.minimal-progress-header {
   display: flex;
-  gap: 1rem;
+  justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
 }
 
-.meta-tag, .wii-dourousi-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
+.minimal-progress-label {
+  font-size: 0.875rem;
   font-weight: 600;
+  color: var(--minimal-text-primary);
 }
 
-.difficulty-tag {
-  background-color: var(--color-primary-light);
-  color: var(--color-surface);
+.minimal-progress-stat {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--minimal-text-muted);
 }
 
-.wii-badge-complet {
-  background-color: #4caf50; /* Vert pour complet */
-  color: white;
-}
-
-.wii-badge-incomplet {
-  background-color: #ff9800; /* Orange pour en cours */
-  color: var(--color-text-dark);
-}
-
-/* Auteur / Livre */
-.wii-course-authorship p {
+.minimal-progress-stat .progress-count {
+  color: var(--minimal-accent);
   font-size: 1rem;
-  margin-bottom: 0.5rem;
-  color: var(--color-text-light);
-}
-.wii-course-authorship strong {
-  color: var(--color-text-dark);
 }
 
-/* Boutons d'Action */
-.wii-course-actions {
-  display: flex;
-  gap: 1rem;
-  margin-top: calc(var(--spacing-unit) * 2);
-  flex-wrap: wrap;
-}
-
-.wii-btn-primary {
-  background-color: var(--color-primary);
-  color: var(--color-surface);
-}
-.wii-btn-primary:hover {
-  background-color: var(--color-primary-dark);
-}
-
-.wii-btn-secondary {
-  background-color: transparent;
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-.wii-btn-secondary:hover {
-  background-color: var(--color-primary-light);
-  color: var(--color-surface);
-}
-.wii-course-chapters-section {
-  background-color: var(--color-surface);
-  border: 1px solid #e0e0e0;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-  padding: calc(var(--spacing-unit) * 2);
-}
-
-/* Zone du lecteur (Lecteur, progression, durée) */
-.wii-player-area {
-  margin-bottom: calc(var(--spacing-unit) * 2);
-  padding-bottom: var(--spacing-unit);
-  border-bottom: 1px dashed #e0e0e0;
-}
-
-.dourousi-progress {
-  margin-bottom: 1.5rem;
-}
-
-.progress-bar {
+.minimal-progress-bar {
   height: 8px;
-  background-color: #e9ecef;
-  border-radius: 4px;
+  background: var(--minimal-border-light);
+  border-radius: 100px;
   overflow: hidden;
 }
 
-.progress-fill {
+.minimal-progress-bar .progress-fill {
   height: 100%;
-  background-color: var(--color-primary);
-  transition: width 0.4s ease;
+  background: var(--minimal-primary);
+  border-radius: 100px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.custom-audio-player-box {
-  margin: 1rem 0;
+/* Player Card */
+.minimal-player-card {
+  padding: 1.5rem;
+  background: var(--minimal-bg);
+  border: 1px solid var(--minimal-border);
+  border-radius: var(--minimal-radius-md);
+  margin-bottom: 2rem;
+  box-shadow: var(--minimal-shadow-sm);
 }
 
-#main-audio-player {
-  width: 100%;
-  margin-top: 0.5rem;
-}
-
-.current-chapter-title {
-  font-weight: 600;
-  color: var(--color-primary-dark);
-}
-
-/* Liste des Chapitres */
-.dourousi-chapters-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.dourousi-chapter {
+.minimal-player-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-  border-bottom: 1px solid #f1f1f1;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.dourousi-chapter:hover {
-  background-color: #f8f9fa;
-}
-
-.dourousi-chapter.active {
-  background-color: var(--color-primary-light);
-  color: var(--color-surface);
-  font-weight: 600;
-}
-
-.chapter-info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-grow: 1;
-}
-
-.chapter-icon {
-    color: var(--color-primary);
-    transition: color 0.2s ease;
-}
-
-.dourousi-chapter.active .chapter-icon {
-    color: var(--color-surface); /* Icône blanche pour le chapitre actif */
-}
-
-/* Style de la checkbox de fin de cours (look moderne) */
-.chapter-complete-label {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    font-size: 0.9rem;
-    color: var(--color-text-light);
-}
-.dourousi-chapter.active .chapter-complete-label {
-    color: var(--color-surface);
-}
-
-.chapter-complete-label input[type="checkbox"] {
-  /* Masquer la checkbox native et utiliser le span pour le style */
-  opacity: 0;
-  position: absolute;
-}
-
-.chapter-complete-label span {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--color-primary);
-  border-radius: 4px;
-  margin-left: 0.5rem;
-  position: relative;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.chapter-complete-label input[type="checkbox"]:checked + span {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-/* Le "check" visuel */
-.chapter-complete-label input[type="checkbox"]:checked + span::after {
-  content: '\f00c'; /* Font Awesome check icon */
-  font-family: 'Font Awesome 6 Free';
-  font-weight: 900;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  font-size: 14px;
-}
-/* Contenu Longue Description */
-.wii-main-content {
-  padding: calc(var(--spacing-unit) * 2);
-  background-color: var(--color-surface);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-}
-
-.dourousi-content {
-  line-height: 1.7;
-}
-
-/* Navigation Précédent/Suivant */
-.dourousi-navigation {
-  display: flex;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 1rem;
-  margin-top: calc(var(--spacing-unit) * 3);
+  margin-bottom: 1.25rem;
 }
 
-.dourousi-prev, .dourousi-next {
+.minimal-player-icon {
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
-  flex: 1;
-  padding: 1rem;
-  border: 1px solid #e0e0e0;
-  border-radius: var(--border-radius);
-  text-decoration: none;
-  color: var(--color-text-dark);
-  transition: all 0.3s ease;
-}
-
-.dourousi-prev:hover, .dourousi-next:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-sm);
-}
-
-.dourousi-nav-thumb {
-  width: 60px;
-  height: 60px;
-  border-radius: 4px;
-  object-fit: cover;
+  justify-content: center;
+  background: var(--minimal-primary);
+  border-radius: var(--minimal-radius-md);
   flex-shrink: 0;
 }
 
-.dourousi-prev { justify-content: flex-start; }
-.dourousi-next { justify-content: flex-end; text-align: right; }
-
-.dourousi-prev span { margin-left: 1rem; }
-.dourousi-next span { margin-right: 1rem; }
-
-.dourousi-category-section {
-  padding: calc(var(--spacing-unit) * 2) 0;
+.minimal-player-icon svg {
+  color: white;
 }
 
-.dourousi-category-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: calc(var(--spacing-unit) * 1.5);
-  margin-top: calc(var(--spacing-unit) * 2);
-}
-
-.dourousi-card-content {
-  background-color: var(--color-surface);
-  padding: calc(var(--spacing-unit) * 2);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
+.minimal-player-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  gap: 0.25rem;
 }
 
-.dourousi-card-content:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
+.minimal-player-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--minimal-text-muted);
 }
 
-.dourousi-card-content h3 {
-  color: var(--color-primary);
-  margin-top: 0;
+.minimal-player-info h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--minimal-text-primary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.minimal-player-wrapper {
+  margin-top: 1rem;
+}
+
+.minimal-player-wrapper .plyr {
+  border-radius: var(--minimal-radius-sm);
+  overflow: hidden;
+}
+
+/* ========================================
+   6. CHAPTERS SECTION
+======================================== */
+
+.minimal-chapters-section {
+  margin-top: 2rem;
+}
+
+.minimal-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--minimal-text-primary);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--minimal-border-light);
+}
+
+.minimal-chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.625rem;
+  background: var(--minimal-primary);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 100px;
+}
+
+/* Chapters List */
+.minimal-chapters-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.minimal-chapter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--minimal-bg);
+  border: 1px solid var(--minimal-border);
+  border-radius: var(--minimal-radius-md);
+  cursor: pointer;
+  transition: var(--minimal-transition);
+}
+
+.minimal-chapter-item:hover {
+  border-color: var(--minimal-primary);
+  background: var(--minimal-bg-alt);
+  transform: translateX(4px);
+}
+
+.minimal-chapter-item.active {
+  border-color: var(--minimal-primary);
+  background: var(--minimal-bg-alt);
+  box-shadow: var(--minimal-shadow-sm);
+}
+
+.minimal-chapter-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.minimal-chapter-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--minimal-bg-alt);
+  border: 2px solid var(--minimal-border);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--minimal-text-primary);
+  flex-shrink: 0;
+  transition: var(--minimal-transition);
+}
+
+.minimal-chapter-item:hover .minimal-chapter-num {
+  background: var(--minimal-primary);
+  border-color: var(--minimal-primary);
+  color: white;
+}
+
+.minimal-chapter-item .chapter-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--minimal-text-primary);
+  line-height: 1.5;
+}
+
+/* Minimal Checkbox */
+.minimal-checkbox {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.minimal-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.minimal-checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--minimal-bg);
+  border: 2px solid var(--minimal-border);
+  border-radius: 6px;
+  transition: var(--minimal-transition);
+}
+
+.minimal-checkmark svg {
+  opacity: 0;
+  transition: var(--minimal-transition);
+}
+
+.minimal-checkbox input:checked ~ .minimal-checkmark {
+  background: var(--minimal-primary);
+  border-color: var(--minimal-primary);
+}
+
+.minimal-checkbox input:checked ~ .minimal-checkmark svg {
+  opacity: 1;
+}
+
+.minimal-checkbox:hover .minimal-checkmark {
+  border-color: var(--minimal-primary);
+}
+
+/* ========================================
+   7. CONTENT SECTION
+======================================== */
+
+.minimal-content-section {
+  margin-bottom: 4rem;
+}
+
+.minimal-content {
+  color: var(--minimal-text-secondary);
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+
+.minimal-content p {
+  margin-bottom: 1.25rem;
+}
+
+.minimal-content h2,
+.minimal-content h3,
+.minimal-content h4 {
+  color: var(--minimal-text-primary);
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.minimal-content h2 {
+  font-size: 1.75rem;
+}
+
+.minimal-content h3 {
+  font-size: 1.375rem;
+}
+
+.minimal-content ul,
+.minimal-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.minimal-content li {
   margin-bottom: 0.5rem;
 }
 
-.dourousi-card-content p {
-  color: var(--color-text-light);
-  flex-grow: 1; /* Pousse le bouton vers le bas */
+.minimal-content a {
+  color: var(--minimal-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: var(--minimal-transition);
 }
 
-.dourousi-btn {
-  /* Réutilisation du style de bouton pour l'action */
-  margin-top: 1rem;
-  align-self: flex-start; /* Aligner à gauche */
-  background-color: var(--color-primary-light);
-  color: var(--color-surface);
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
+.minimal-content a:hover {
+  border-bottom-color: var(--minimal-accent);
 }
-.dourousi-btn:hover {
-    background-color: var(--color-primary);
+
+/* ========================================
+   8. CATEGORIES SECTION
+======================================== */
+
+.minimal-categories-section {
+  margin-bottom: 4rem;
+}
+
+.minimal-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.minimal-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--minimal-bg);
+  border: 1px solid var(--minimal-border);
+  border-radius: var(--minimal-radius-md);
+  text-decoration: none;
+  transition: var(--minimal-transition);
+  overflow: hidden;
+}
+
+.minimal-category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--minimal-primary);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: var(--minimal-transition);
+}
+
+.minimal-category-card:hover::before {
+  transform: scaleY(1);
+}
+
+.minimal-category-card:hover {
+  border-color: var(--minimal-primary);
+  box-shadow: var(--minimal-shadow-md);
+  transform: translateY(-2px);
+}
+
+.minimal-category-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--minimal-text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.minimal-category-card p {
+  font-size: 0.875rem;
+  color: var(--minimal-text-muted);
+  margin: 0 0 1rem 0;
+}
+
+.minimal-category-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--minimal-bg-alt);
+  border-radius: 50%;
+  color: var(--minimal-text-secondary);
+  margin-top: auto;
+  transition: var(--minimal-transition);
+}
+
+.minimal-category-card:hover .minimal-category-arrow {
+  background: var(--minimal-primary);
+  color: white;
+}
+
+/* ========================================
+   9. NAVIGATION
+======================================== */
+
+.minimal-navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--minimal-border-light);
+}
+
+.minimal-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--minimal-bg);
+  border: 1px solid var(--minimal-border);
+  border-radius: var(--minimal-radius-md);
+  text-decoration: none;
+  transition: var(--minimal-transition);
+}
+
+.minimal-nav-link:hover {
+  border-color: var(--minimal-primary);
+  box-shadow: var(--minimal-shadow-sm);
+}
+
+.minimal-nav-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--minimal-text-muted);
+}
+
+.minimal-nav-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--minimal-text-primary);
+  line-height: 1.4;
+}
+
+.minimal-nav-next {
+  align-items: flex-end;
+}
+
+.minimal-nav-next .minimal-nav-label {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   10. RESPONSIVE
+======================================== */
+
+@media (max-width: 767px) {
+  .minimal-hero {
+    padding: 3rem 0 2rem;
+  }
+
+  .minimal-title {
+    font-size: 2rem;
+  }
+
+  .minimal-lead {
+    font-size: 1.125rem;
+  }
+
+  .minimal-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .minimal-actions {
+    flex-direction: column;
+  }
+
+  .minimal-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .minimal-player-header {
+    flex-direction: column;
+  }
+
+  .minimal-chapter-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .minimal-checkbox {
+    align-self: flex-end;
+  }
+
+  .minimal-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .minimal-navigation {
+    grid-template-columns: 1fr;
+  }
+
+  .minimal-nav-next {
+    align-items: flex-start;
+  }
+
+  .minimal-nav-next .minimal-nav-label {
+    flex-direction: row;
+  }
+}
+
+/* ========================================
+   11. ACCESSIBILITY & MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.minimal-btn:focus-visible,
+.minimal-chapter-item:focus-visible,
+.minimal-nav-link:focus-visible,
+.minimal-category-card:focus-visible {
+  outline: 2px solid var(--minimal-accent);
+  outline-offset: 2px;
 }

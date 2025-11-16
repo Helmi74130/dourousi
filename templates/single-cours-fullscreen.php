@@ -4,258 +4,301 @@ if (!defined('ABSPATH')) exit;
 get_header();
 
 if (have_posts()) :
-    while (have_posts()) : the_post();
-        
-        // ==========================================================
-        // 1. PRÉPARATION DES DONNÉES (LOGIQUE PURE - INCHANGÉE)
-        // ==========================================================
-        
-        $post_id      = get_the_ID();
-        $nom_livre    = get_post_meta($post_id, '_dourousi_nom_livre', true);
-        $pdf_id       = intval(get_post_meta($post_id, '_dourousi_pdf_id', true));
-        $external     = get_post_meta($post_id, '_dourousi_external', true);
-        $commentateur = get_post_meta($post_id, '_dourousi_commentateur', true);
-        $chapters     = get_post_meta($post_id, '_dourousi_chapters', true);
-        $is_complete  = get_post_meta($post_id, '_dourousi_is_complete', true) === '1';
+  while (have_posts()) : the_post();
+    $post_id = get_the_ID();
+    $nom_livre = get_post_meta($post_id, '_dourousi_nom_livre', true);
+    $pdf_id = intval(get_post_meta($post_id, '_dourousi_pdf_id', true));
+    $external = get_post_meta($post_id, '_dourousi_external', true);
+    $chapters = get_post_meta($post_id, '_dourousi_chapters', true);
+    $commentateur = get_post_meta($post_id, '_dourousi_commentateur', true);
 
-        $durations = function_exists('dourousi_get_course_duration') ? dourousi_get_course_duration($post_id) : ['total' => 0];
-        $auteur_terms = wp_get_post_terms($post_id, 'savant', array('fields' => 'names'));
-        $auteur_list = !empty($auteur_terms) ? implode(', ', $auteur_terms) : '';
-        $difficulty = wp_get_post_terms($post_id, 'difficulte', array('fields' => 'names'));
-        $excerpt = get_the_excerpt();
+    $durations = function_exists('dourousi_get_course_duration') ? dourousi_get_course_duration(get_the_ID()) : ['total' => 0];
 
-        $status_class = $is_complete ? 'wii-badge-complet' : 'wii-badge-incomplet';
-        $status_icon  = $is_complete ? 'fa-solid fa-check' : 'fa-regular fa-hourglass';
-        $status_text  = $is_complete ? esc_html__('Cours complet', 'dourousi') : esc_html__('En cours', 'dourousi');
-        $pdf_url = $pdf_id ? wp_get_attachment_url($pdf_id) : false;
+    $auteur = wp_get_post_terms($post_id, 'savant', array('fields' => 'names'));
+    $auteur_list = !empty($auteur) ? implode(', ', $auteur) : '';
 
-        // Récupérer l'URL de l'image mise en avant
-        $thumbnail_id = get_post_thumbnail_id($post_id);
-        $thumbnail_url = $thumbnail_id ? wp_get_attachment_url($thumbnail_id) : '';
+    $difficulty = wp_get_post_terms($post_id, 'difficulte', array('fields' => 'names'));
+    $is_complete = get_post_meta($post_id, '_dourousi_is_complete', true) === '1';
+
+    $thumbnail_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class('dourousi-course'); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class('dourousi-course dourousi-gradient-layout'); ?>>
 
-  <header class="wii-hero-section **is-fullscreen**" <?php if ($thumbnail_url) : ?>
-    style="background-image: url('<?php echo esc_url($thumbnail_url); ?>');" <?php endif; ?>>
+  <!-- Hero Gradient Section -->
+  <div class="gradient-hero" <?php if ($thumbnail_url): ?>style="--bg-image: url('<?php echo esc_url($thumbnail_url); ?>')"<?php endif; ?>>
+    <div class="gradient-hero-bg"></div>
+    <div class="gradient-hero-content">
 
-    <div class="wii-hero-content-wrapper">
-      <div class="wii-hero-left">
-        <div class="wii-course-details">
+      <div class="gradient-tags">
+        <?php if ($difficulty) : ?>
+          <?php foreach ($difficulty as $term) : ?>
+            <span class="gradient-tag"><?php echo esc_html($term); ?></span>
+          <?php endforeach; ?>
+        <?php endif; ?>
+        <span class="gradient-badge <?php echo $is_complete ? 'gradient-badge-complete' : 'gradient-badge-progress'; ?>">
+          <?php echo $is_complete ? esc_html__('Terminé', 'dourousi') : esc_html__('En cours', 'dourousi'); ?>
+        </span>
+      </div>
 
-          <div class="course-meta-tags">
-            <?php if ($difficulty) : ?>
-            <p class="meta-line meta-difficulty">
-              <strong><?php esc_html_e('Difficulté :', 'dourousi'); ?></strong>
-              <?php foreach ($difficulty as $term) : ?>
-              <span class="meta-tag difficulty-tag"><?php echo esc_html($term); ?></span>
-              <?php endforeach; ?>
-            </p>
-            <?php endif; ?>
+      <h1 class="gradient-hero-title"><?php the_title(); ?></h1>
 
-            <span class="wii-dourousi-badge <?php echo esc_attr($status_class); ?>">
-              <i class="<?php echo esc_attr($status_icon); ?>"></i>
-              <?php echo $status_text; ?>
-            </span>
+      <?php if (get_the_excerpt()) : ?>
+        <p class="gradient-hero-lead"><?php echo esc_html(get_the_excerpt()); ?></p>
+      <?php endif; ?>
+
+      <div class="gradient-meta-pills">
+        <?php if ($commentateur) : ?>
+          <div class="gradient-pill">
+            <span class="gradient-pill-icon">🎤</span>
+            <span><?php echo esc_html($commentateur); ?></span>
           </div>
+        <?php endif; ?>
 
-          <h1><?php the_title(); ?></h1>
-
-          <div class="wii-hero-meta wii-hero-meta-top">
-            <?php if ($commentateur) : ?>
-            <p class="wii-author"><strong><?php esc_html_e('Commentaire :', 'dourousi'); ?></strong>
-              <?php echo esc_html($commentateur); ?></p>
-            <?php endif; ?>
-
-            <?php if ($auteur_list) : ?>
-            <p class="wii-author"><strong><?php esc_html_e('Auteur :', 'dourousi'); ?></strong>
-              <?php echo esc_html($auteur_list); ?></p>
-            <?php endif; ?>
-
-            <?php if ($nom_livre) : ?>
-            <p class="wii-book"><strong><?php esc_html_e('Livre :', 'dourousi'); ?></strong>
-              <?php echo esc_html($nom_livre); ?></p>
-            <?php endif; ?>
+        <?php if ($auteur_list) : ?>
+          <div class="gradient-pill">
+            <span class="gradient-pill-icon">✍️</span>
+            <span><?php echo esc_html($auteur_list); ?></span>
           </div>
+        <?php endif; ?>
 
-          <?php if ($excerpt) : ?>
-          <div class="wii-dourousi-excerpt">
-            <p><?php echo esc_html($excerpt); ?></p>
+        <?php if ($nom_livre) : ?>
+          <div class="gradient-pill">
+            <span class="gradient-pill-icon">📚</span>
+            <span><?php echo esc_html($nom_livre); ?></span>
           </div>
+        <?php endif; ?>
+
+        <div class="gradient-pill">
+          <span class="gradient-pill-icon">⏱️</span>
+          <span><?php echo $durations ? dourousi_format_duration($durations['total']) : 'N/A'; ?></span>
+        </div>
+      </div>
+
+      <?php if ($pdf_id || $external) : ?>
+        <div class="gradient-cta-group">
+          <?php if ($pdf_id) : $pdf_url = wp_get_attachment_url($pdf_id); ?>
+            <a href="<?php echo esc_url($pdf_url); ?>" download class="gradient-btn gradient-btn-primary">
+              <span><?php esc_html_e('Télécharger PDF', 'dourousi'); ?></span>
+              <span class="gradient-btn-icon">↓</span>
+            </a>
           <?php endif; ?>
 
-          <div class="wii-hero-meta wii-link">
-            <?php if ($pdf_url) : ?>
-            <p class="wii-attachment">
-              <a href="<?php echo esc_url($pdf_url); ?>" download>
-                <span class="wii-icon"><i class="fa-solid fa-download"></i></span>
-                <?php esc_html_e('Télécharger le PDF', 'dourousi'); ?>
-              </a>
-            </p>
-            <?php endif; ?>
-
-            <?php if ($external) : ?>
-            <p class="wii-external">
-              <a href="<?php echo esc_url($external); ?>" target="_blank" rel="noopener noreferrer">
-                <span class="wii-icon"><i class="fa-solid fa-link"></i></span>
-                <?php esc_html_e('Ressources externes', 'dourousi'); ?>
-              </a>
-            </p>
-            <?php endif; ?>
-          </div>
-
+          <?php if ($external) : ?>
+            <a href="<?php echo esc_url($external); ?>" target="_blank" rel="noopener noreferrer" class="gradient-btn gradient-btn-secondary">
+              <span><?php esc_html_e('Ressources', 'dourousi'); ?></span>
+              <span class="gradient-btn-icon">→</span>
+            </a>
+          <?php endif; ?>
         </div>
-      </div>
-    </div>
-  </header>
+      <?php endif; ?>
 
-  <?php
+      <div class="gradient-scroll-indicator">
+        <span>Scroll</span>
+        <div class="gradient-scroll-arrow"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="gradient-container">
+
+    <!-- Audio Player Section -->
+    <?php
+    $chapters = get_post_meta(get_the_ID(), '_dourousi_chapters', true);
     if (is_array($chapters) && !empty($chapters)) :
-        // Préparer les données pour le lecteur par défaut
-        $first_chapter = $chapters[0];
-        $first_audio_id = isset($first_chapter['audio_id']) ? intval($first_chapter['audio_id']) : 0;
-        $first_audio_url = $first_audio_id ? wp_get_attachment_url($first_audio_id) : ''; 
+      $first_chapter = $chapters[0];
+      $first_audio_id = isset($first_chapter['audio_id']) ? intval($first_chapter['audio_id']) : 0;
+      $first_audio_url = $first_audio_id ? wp_get_attachment_url($first_audio_id) : '';
     ?>
-  <section class="wii-course-player-section">
 
-    <div class="wii-dourousi-chapters">
-      <div class="dourousi-course-duration">
-        <p><strong><?php esc_html_e('Durée totale du cours :', 'dourousi'); ?></strong>
-          <?php echo $durations ? dourousi_format_duration($durations['total']) : 'N/A'; ?>
-        </p>
-      </div>
-      <div class="dourousi-progress">
-        <div class="progress-bar">
-          <div class="progress-fill" style="width:0%"></div>
-        </div>
-        <div class="progress-text">0 / <?php echo count($chapters); ?>
-          <?php esc_html_e('cours terminés', 'dourousi'); ?>
-        </div>
-      </div>
-      <div class="custom-audio-container">
-        <div class="current-chapter-title">
-          <p id="current-title-display"><?php echo esc_html($first_chapter['title']); ?></p>
-        </div>
+    <section class="gradient-player-section">
 
-        <div class="custom-audio">
-          <audio id="main-audio-player" class="dourousi-audio-player" controls preload="none"
-            src="<?php echo esc_url($first_audio_url); ?>" data-post-id="<?php echo get_the_ID(); ?>">
-            <?php esc_html_e('Votre navigateur ne supporte pas le lecteur audio.', 'dourousi'); ?>
-          </audio>
+      <!-- Progress Card -->
+      <div class="gradient-card gradient-card-progress">
+        <div class="gradient-card-glow"></div>
+        <div class="gradient-card-content">
+          <div class="gradient-progress-header">
+            <h2>📊 Votre progression</h2>
+            <span class="gradient-progress-nums"><span class="progress-count">0</span>/<?php echo count($chapters); ?></span>
+          </div>
+          <div class="progress-bar gradient-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+            <div class="gradient-progress-shine"></div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <ul class="dourousi-chapters-list">
-      <?php foreach ($chapters as $index => $chapter) :
-                $title   = isset($chapter['title']) ? $chapter['title'] : 'Chapitre ' . ($index + 1);
-                $audio_id   = isset($chapter['audio_id']) ? intval($chapter['audio_id']) : 0;
-                $audio_url = $audio_id ? wp_get_attachment_url($audio_id) : '';
+      <!-- Player Card -->
+      <div class="gradient-card gradient-card-player">
+        <div class="gradient-card-glow"></div>
+        <div class="gradient-card-content">
+          <div class="gradient-player-header">
+            <div class="gradient-player-visual">
+              <div class="gradient-player-disc"></div>
+              <div class="gradient-player-eq">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="gradient-player-meta">
+              <span class="gradient-player-label">🎵 En lecture</span>
+              <h3 id="current-title-display"><?php echo esc_html($first_chapter['title']); ?></h3>
+            </div>
+          </div>
+          <div class="gradient-player-wrapper">
+            <audio id="main-audio-player" class="dourousi-audio-player" controls preload="none"
+              src="<?php echo esc_url($first_audio_url); ?>" data-post-id="<?php echo get_the_ID(); ?>">
+              <?php esc_html_e('Votre navigateur ne supporte pas le lecteur audio.', 'dourousi'); ?>
+            </audio>
+          </div>
+        </div>
+      </div>
 
-                if ($audio_url) : ?>
-      <li class="dourousi-chapter" data-audio="<?php echo esc_url($audio_url); ?>" data-id="<?php echo $index; ?>">
+      <!-- Chapters Grid -->
+      <div class="gradient-chapters-section">
+        <h2 class="gradient-section-heading">
+          <span class="gradient-heading-text">Tous les chapitres</span>
+          <span class="gradient-heading-count"><?php echo count($chapters); ?></span>
+        </h2>
 
-        <span class="chapter-content-wrapper">
-          <span class="chapter-title"><?php echo esc_html($title); ?></span>
-        </span>
+        <div class="gradient-chapters-grid">
+          <?php foreach ($chapters as $index => $chapter) :
+            $title = isset($chapter['title']) ? $chapter['title'] : 'Chapitre ' . ($index + 1);
+            $audio_id = isset($chapter['audio_id']) ? intval($chapter['audio_id']) : 0;
+            $audio_url = $audio_id ? wp_get_attachment_url($audio_id) : '';
 
-        <label class="chapter-complete-label">
-          <input type="checkbox" class="chapter-done" data-id="<?php echo $index; ?>">
-          <span></span> <?php esc_html_e("J'ai terminé ce cours", "dourousi"); ?>
-        </label>
-      </li>
-      <?php endif;
-            endforeach; ?>
-    </ul>
+            if ($audio_url) : ?>
+              <div class="gradient-chapter-card dourousi-chapter" data-audio="<?php echo esc_url($audio_url); ?>" data-id="<?php echo $index; ?>">
+                <div class="gradient-chapter-bg"></div>
+                <div class="gradient-chapter-number"><?php echo str_pad($index + 1, 2, '0', STR_PAD_LEFT); ?></div>
+                <h4 class="chapter-title"><?php echo esc_html($title); ?></h4>
+                <label class="gradient-chapter-check chapter-complete-label">
+                  <input type="checkbox" class="chapter-done" data-id="<?php echo $index; ?>">
+                  <span class="gradient-checkmark">✓</span>
+                </label>
+              </div>
+            <?php endif;
+          endforeach; ?>
+        </div>
+      </div>
 
-  </section>
-  <?php endif; ?>
+    </section>
 
-  <section class="dourousi-content-section">
-    <div class="dourousi-content">
-      <?php the_content(); ?>
-    </div>
-  </section>
+    <?php endif; ?>
 
-  <?php
+    <!-- Description -->
+    <?php if (get_the_content()) : ?>
+      <section class="gradient-content-section">
+        <h2 class="gradient-section-heading">
+          <span class="gradient-heading-text">Description complète</span>
+        </h2>
+        <div class="gradient-content">
+          <?php the_content(); ?>
+        </div>
+      </section>
+    <?php endif; ?>
+
+    <!-- Categories -->
+    <?php
     $options = get_option('dourousi_options');
     $show_categories = isset($options['show_categories_section']) && $options['show_categories_section'];
 
     if ($show_categories) :
-        $categories_query = get_terms(array(
-            'taxonomy'   => 'categorie_cours',
-            'hide_empty' => true,
-            'orderby'    => 'rand',
-            'number'     => 3,
-            'object_ids' => get_posts(array(
-                'post_type'      => 'cours',
+      $categories_query = get_terms(array(
+        'taxonomy' => 'categorie_cours',
+        'hide_empty' => true,
+        'orderby' => 'rand',
+        'number' => 3,
+        'object_ids' => get_posts(array(
+          'post_type' => 'cours',
+          'posts_per_page' => -1,
+          'fields' => 'ids',
+        )),
+      ));
+
+      if (!empty($categories_query) && !is_wp_error($categories_query)) : ?>
+        <section class="gradient-categories-section">
+          <h2 class="gradient-section-heading">
+            <span class="gradient-heading-text">Découvrir plus</span>
+          </h2>
+
+          <div class="gradient-categories-grid">
+            <?php
+            $gradient_colors = [
+              ['from' => '#FF6B6B', 'to' => '#FFE66D'],
+              ['from' => '#4ECDC4', 'to' => '#44A08D'],
+              ['from' => '#A770EF', 'to' => '#CF8BF3']
+            ];
+            $color_index = 0;
+
+            foreach ($categories_query as $term) :
+              $count = new WP_Query(array(
+                'post_type' => 'cours',
                 'posts_per_page' => -1,
-                'fields'         => 'ids',
-            )),
-        ));
+                'tax_query' => array(
+                  array(
+                    'taxonomy' => 'categorie_cours',
+                    'field' => 'term_id',
+                    'terms' => $term->term_id,
+                  ),
+                ),
+              ));
+              $cours_count = $count->found_posts;
+              wp_reset_postdata();
 
-        if (!empty($categories_query) && !is_wp_error($categories_query)) : ?>
-  <section class="dourousi-category-section">
-
-    <div class="dourousi-category-grid">
-      <?php foreach ($categories_query as $term) :
-                    $count = new WP_Query(array(
-                        'post_type'      => 'cours',
-                        'posts_per_page' => -1,
-                        'tax_query'      => array(
-                            array(
-                                'taxonomy' => 'categorie_cours',
-                                'field'    => 'term_id',
-                                'terms'    => $term->term_id,
-                            ),
-                        ),
-                    ));
-                    $cours_count = $count->found_posts;
-                    wp_reset_postdata(); 
-                ?>
-      <div class="dourousi-card-content">
-        <h3><?php echo esc_html($term->name); ?></h3>
-        <p><?php echo intval($cours_count); ?> <?php esc_html_e('cours', 'dourousi'); ?></p>
-        <a href="<?php echo esc_url(get_term_link($term)); ?>" class="dourousi-btn">
-          <?php esc_html_e('Voir la catégorie', 'dourousi'); ?>
-        </a>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </section>
-  <?php endif; 
+              $colors = $gradient_colors[$color_index % 3];
+              $color_index++;
+            ?>
+              <a href="<?php echo esc_url(get_term_link($term)); ?>" class="gradient-category-card" style="--grad-from: <?php echo $colors['from']; ?>; --grad-to: <?php echo $colors['to']; ?>;">
+                <div class="gradient-category-bg"></div>
+                <div class="gradient-category-content">
+                  <h3><?php echo esc_html($term->name); ?></h3>
+                  <p><?php echo intval($cours_count); ?> cours</p>
+                  <span class="gradient-category-icon">→</span>
+                </div>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        </section>
+      <?php endif;
     endif;
     ?>
 
-  <nav class="dourousi-navigation">
+    <!-- Navigation -->
     <?php
-        $prev_post = get_previous_post(false); 
-        if ($prev_post) :
-            $prev_thumb = get_the_post_thumbnail($prev_post->ID, 'thumbnail', array('class' => 'dourousi-nav-thumb'));
-        ?>
-    <a class="dourousi-prev" href="<?php echo get_permalink($prev_post->ID); ?>">
-      <?php echo $prev_thumb; ?>
-      <span>← <?php echo esc_html(get_the_title($prev_post->ID)); ?></span>
-    </a>
+    $prev_post = get_previous_post(false);
+    $next_post = get_next_post(false);
+    if ($prev_post || $next_post) :
+    ?>
+      <nav class="gradient-navigation">
+        <?php if ($prev_post) : ?>
+          <a href="<?php echo get_permalink($prev_post->ID); ?>" class="gradient-nav-card gradient-nav-prev">
+            <span class="gradient-nav-label">← Précédent</span>
+            <span class="gradient-nav-title"><?php echo esc_html(get_the_title($prev_post->ID)); ?></span>
+          </a>
+        <?php else : ?>
+          <div></div>
+        <?php endif; ?>
+
+        <?php if ($next_post) : ?>
+          <a href="<?php echo get_permalink($next_post->ID); ?>" class="gradient-nav-card gradient-nav-next">
+            <span class="gradient-nav-label">Suivant →</span>
+            <span class="gradient-nav-title"><?php echo esc_html(get_the_title($next_post->ID)); ?></span>
+          </a>
+        <?php endif; ?>
+      </nav>
     <?php endif; ?>
 
-    <?php
-        $next_post = get_next_post(false);
-        if ($next_post) :
-            $next_thumb = get_the_post_thumbnail($next_post->ID, 'thumbnail', array('class' => 'dourousi-nav-thumb'));
-        ?>
-    <a class="dourousi-next" href="<?php echo get_permalink($next_post->ID); ?>">
-      <span><?php echo esc_html(get_the_title($next_post->ID)); ?> →</span>
-      <?php echo $next_thumb; ?>
-    </a>
-    <?php endif; ?>
-  </nav>
-
+  </div>
 
 </article>
 
 <?php
-    endwhile;
+  endwhile;
 endif;
 
 get_footer();
