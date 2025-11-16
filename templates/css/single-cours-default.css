@@ -10,16 +10,22 @@ Modern 2026 Design with Glass Effects
 ======================================== */
 
 .dourousi-glass-layout {
+  /* Utilise les couleurs personnalisables de l'utilisateur */
+  --color-main: var(--dourousi-color-main, #667eea);
+  --color-secondary: var(--dourousi-color-secondary, #764ba2);
+  --color-text: var(--dourousi-color-text, #1a202c);
+  --color-bg: var(--dourousi-color-background, #f5f5f5);
+
   --glass-bg: rgba(255, 255, 255, 0.1);
   --glass-border: rgba(255, 255, 255, 0.18);
   --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
   --glass-backdrop: blur(20px);
 
-  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --primary-gradient: linear-gradient(135deg, var(--color-main) 0%, var(--color-secondary) 100%);
   --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
 
-  --text-primary: #1a202c;
+  --text-primary: var(--color-text);
   --text-secondary: #4a5568;
   --text-light: #718096;
   --text-white: #ffffff;

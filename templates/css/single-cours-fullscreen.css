@@ -10,16 +10,20 @@ Modern 2026 Vibrant Design with Gradients
 ======================================== */
 
 .dourousi-gradient-layout {
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* Utilise les couleurs personnalisables de l'utilisateur */
+  --color-main: var(--dourousi-color-main, #667eea);
+  --color-secondary: var(--dourousi-color-secondary, #764ba2);
+
+  --gradient-primary: linear-gradient(135deg, var(--color-main) 0%, var(--color-secondary) 100%);
   --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
   --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
 
-  --grad-text: #1a1a2e;
+  --grad-text: var(--dourousi-color-text, #1a1a2e);
   --grad-text-light: #4a5568;
   --grad-text-muted: #718096;
   --grad-bg: #ffffff;
-  --grad-bg-alt: #f7fafc;
+  --grad-bg-alt: var(--dourousi-color-background, #f7fafc);
 
   --grad-radius: 20px;
   --grad-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
@@ -543,6 +547,7 @@ Modern 2026 Vibrant Design with Gradients
   background: var(--gradient-primary);
   opacity: 0;
   transition: opacity 0.3s;
+  pointer-events: none; /* Ne doit pas bloquer les clics */
 }
 
 .gradient-chapter-card:hover .gradient-chapter-bg {

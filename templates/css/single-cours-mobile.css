@@ -1,0 +1,765 @@
+/*
+==========================================
+DOUROUSI 2.0 - APP MOBILE LAYOUT
+iOS/Android Style Design
+==========================================
+*/
+
+/* ========================================
+   1. VARIABLES
+======================================== */
+
+.dourousi-mobile-layout {
+  /* Utilise les couleurs personnalisables */
+  --mobile-primary: var(--dourousi-color-main, #007AFF);
+  --mobile-secondary: var(--dourousi-color-secondary, #5856D6);
+  --mobile-bg: var(--dourousi-color-background, #F2F2F7);
+  --mobile-text: var(--dourousi-color-text, #000000);
+
+  --mobile-card-bg: #FFFFFF;
+  --mobile-text-secondary: #8E8E93;
+  --mobile-border: #C6C6C8;
+  --mobile-success: #34C759;
+  --mobile-warning: #FF9500;
+
+  --mobile-header-height: 56px;
+  --mobile-bottom-nav-height: 64px;
+
+  --mobile-radius: 16px;
+  --mobile-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --mobile-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --mobile-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   2. LAYOUT BASE
+======================================== */
+
+.dourousi-mobile-layout {
+  min-height: 100vh;
+  background: var(--mobile-bg);
+  position: relative;
+  padding-top: var(--mobile-header-height);
+  padding-bottom: var(--mobile-bottom-nav-height);
+}
+
+/* ========================================
+   3. HEADER (Fixed Top)
+======================================== */
+
+.mobile-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--mobile-header-height);
+  background: var(--mobile-card-bg);
+  border-bottom: 1px solid var(--mobile-border);
+  z-index: 100;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.mobile-header-content {
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+}
+
+.mobile-back-btn,
+.mobile-share-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--mobile-primary);
+  cursor: pointer;
+  transition: var(--mobile-transition);
+}
+
+.mobile-back-btn:hover,
+.mobile-share-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.mobile-back-btn:active,
+.mobile-share-btn:active {
+  transform: scale(0.95);
+}
+
+.mobile-header-title {
+  flex: 1;
+  text-align: center;
+}
+
+.mobile-header-title span {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--mobile-text);
+}
+
+/* ========================================
+   4. MAIN CONTENT
+======================================== */
+
+.mobile-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ========================================
+   5. CARDS (Material Design Style)
+======================================== */
+
+.mobile-card {
+  background: var(--mobile-card-bg);
+  border-radius: var(--mobile-radius);
+  box-shadow: var(--mobile-shadow);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.mobile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #F2F2F7;
+}
+
+.mobile-card-header h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--mobile-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobile-card-body {
+  padding: 1.25rem;
+}
+
+/* Hero Card */
+.mobile-hero-card {
+  margin-top: 0;
+}
+
+.mobile-cover-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.mobile-cover-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mobile-cover-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+}
+
+/* ========================================
+   6. STATUS BAR & CHIPS
+======================================== */
+
+.mobile-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mobile-chip-primary {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--mobile-primary);
+}
+
+.mobile-chip-success {
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--mobile-success);
+}
+
+.mobile-chip-warning {
+  background: rgba(255, 149, 0, 0.1);
+  color: var(--mobile-warning);
+}
+
+.mobile-chip-neutral {
+  background: #F2F2F7;
+  color: var(--mobile-text-secondary);
+}
+
+/* ========================================
+   7. TYPOGRAPHY
+======================================== */
+
+.mobile-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mobile-text);
+  margin: 0 0 0.75rem 0;
+}
+
+.mobile-excerpt {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--mobile-text-secondary);
+  margin: 0 0 1.5rem 0;
+}
+
+/* ========================================
+   8. META LIST
+======================================== */
+
+.mobile-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mobile-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mobile-meta-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F2F2F7;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.mobile-meta-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.mobile-meta-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mobile-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mobile-meta-value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--mobile-text);
+}
+
+/* ========================================
+   9. BUTTONS
+======================================== */
+
+.mobile-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--mobile-transition);
+  flex: 1;
+}
+
+.mobile-btn svg {
+  flex-shrink: 0;
+}
+
+.mobile-btn-primary {
+  background: var(--mobile-primary);
+  color: white;
+  border: none;
+}
+
+.mobile-btn-primary:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.mobile-btn-outline {
+  background: transparent;
+  color: var(--mobile-primary);
+  border: 2px solid var(--mobile-primary);
+}
+
+.mobile-btn-outline:active {
+  transform: scale(0.98);
+  background: rgba(0, 122, 255, 0.05);
+}
+
+/* ========================================
+   10. PROGRESS BAR
+======================================== */
+
+.mobile-progress-ratio {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--mobile-text-secondary);
+}
+
+.mobile-progress-ratio .progress-count {
+  color: var(--mobile-primary);
+  font-size: 1rem;
+}
+
+.mobile-progress-bar {
+  height: 8px;
+  background: #F2F2F7;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.mobile-progress-bar .progress-fill {
+  height: 100%;
+  background: var(--mobile-primary);
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   11. AUDIO PLAYER
+======================================== */
+
+.mobile-player-card {
+  position: sticky;
+  top: calc(var(--mobile-header-height) + 1rem);
+  z-index: 10;
+}
+
+.mobile-now-playing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(0, 122, 255, 0.05) 0%, rgba(88, 86, 214, 0.05) 100%);
+  border-radius: 12px;
+}
+
+.mobile-track-info {
+  flex: 1;
+}
+
+.mobile-track-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mobile-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.mobile-track-info h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--mobile-text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.mobile-equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.mobile-equalizer span {
+  width: 3px;
+  background: var(--mobile-primary);
+  border-radius: 100px;
+  animation: eq-bounce 0.8s ease-in-out infinite;
+}
+
+.mobile-equalizer span:nth-child(1) { height: 40%; animation-delay: 0s; }
+.mobile-equalizer span:nth-child(2) { height: 100%; animation-delay: 0.2s; }
+.mobile-equalizer span:nth-child(3) { height: 60%; animation-delay: 0.4s; }
+.mobile-equalizer span:nth-child(4) { height: 80%; animation-delay: 0.6s; }
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.4); }
+}
+
+.mobile-player-wrapper .plyr {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ========================================
+   12. CHAPTERS LIST
+======================================== */
+
+.mobile-chapters-container {
+  padding: 0;
+}
+
+.mobile-chapter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #F2F2F7;
+  cursor: pointer;
+  transition: var(--mobile-transition);
+}
+
+.mobile-chapter-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-chapter-item:active {
+  background: #F2F2F7;
+}
+
+.mobile-chapter-item.active {
+  background: rgba(0, 122, 255, 0.05);
+}
+
+.mobile-chapter-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.mobile-chapter-number {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mobile-primary);
+  color: white;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mobile-chapter-details {
+  flex: 1;
+}
+
+.mobile-chapter-details h4 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--mobile-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mobile-chapter-right {
+  flex-shrink: 0;
+}
+
+/* Custom Checkbox */
+.mobile-checkbox {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mobile-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.mobile-checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #F2F2F7;
+  border: 2px solid var(--mobile-border);
+  border-radius: 50%;
+  transition: var(--mobile-transition);
+}
+
+.mobile-checkmark svg {
+  opacity: 0;
+  transition: var(--mobile-transition);
+}
+
+.mobile-checkbox input:checked ~ .mobile-checkmark {
+  background: var(--mobile-success);
+  border-color: var(--mobile-success);
+}
+
+.mobile-checkbox input:checked ~ .mobile-checkmark svg {
+  opacity: 1;
+}
+
+.mobile-checkbox:active .mobile-checkmark {
+  transform: scale(0.9);
+}
+
+/* ========================================
+   13. CONTENT TEXT
+======================================== */
+
+.mobile-content-text {
+  color: var(--mobile-text);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+}
+
+.mobile-content-text p {
+  margin-bottom: 1rem;
+}
+
+.mobile-content-text h2,
+.mobile-content-text h3,
+.mobile-content-text h4 {
+  color: var(--mobile-text);
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mobile-content-text ul,
+.mobile-content-text ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ========================================
+   14. CATEGORIES
+======================================== */
+
+.mobile-categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mobile-category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  text-decoration: none;
+  border-bottom: 1px solid #F2F2F7;
+  transition: var(--mobile-transition);
+}
+
+.mobile-category-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-category-item:active {
+  opacity: 0.7;
+}
+
+.mobile-category-content {
+  flex: 1;
+}
+
+.mobile-category-content h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--mobile-text);
+  margin: 0 0 0.25rem 0;
+}
+
+.mobile-category-content p {
+  font-size: 0.8125rem;
+  color: var(--mobile-text-secondary);
+  margin: 0;
+}
+
+.mobile-category-item svg {
+  color: var(--mobile-text-secondary);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   15. BOTTOM NAV (Fixed)
+======================================== */
+
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--mobile-bottom-nav-height);
+  background: var(--mobile-card-bg);
+  border-top: 1px solid var(--mobile-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--mobile-text-secondary);
+  cursor: pointer;
+  transition: var(--mobile-transition);
+}
+
+.mobile-nav-item span {
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.mobile-nav-item-active {
+  color: var(--mobile-primary);
+}
+
+.mobile-nav-item:active {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.mobile-bottom-spacer {
+  height: 2rem;
+}
+
+/* ========================================
+   16. RESPONSIVE
+======================================== */
+
+@media (min-width: 768px) {
+  .mobile-content {
+    padding: 1.5rem 2rem;
+  }
+
+  .mobile-card {
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-title {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-header-content,
+  .mobile-content {
+    max-width: 900px;
+  }
+}
+
+/* ========================================
+   17. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.mobile-btn:focus-visible,
+.mobile-chapter-item:focus-visible,
+.mobile-category-item:focus-visible,
+.mobile-nav-item:focus-visible {
+  outline: 2px solid var(--mobile-primary);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   18. DARK MODE SUPPORT (Optional)
+======================================== */
+
+@media (prefers-color-scheme: dark) {
+  .dourousi-mobile-layout {
+    --mobile-bg: #000000;
+    --mobile-card-bg: #1C1C1E;
+    --mobile-text: #FFFFFF;
+    --mobile-text-secondary: #8E8E93;
+    --mobile-border: #38383A;
+  }
+
+  .mobile-header,
+  .mobile-bottom-nav {
+    background: #1C1C1E;
+    border-color: #38383A;
+  }
+
+  .mobile-meta-icon {
+    background: #2C2C2E;
+  }
+
+  .mobile-chip-neutral {
+    background: #2C2C2E;
+  }
+
+  .mobile-progress-bar,
+  .mobile-chapter-item:active {
+    background: #2C2C2E;
+  }
+
+  .mobile-checkmark {
+    background: #2C2C2E;
+    border-color: #48484A;
+  }
+}

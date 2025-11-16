@@ -10,16 +10,17 @@ Modern 2026 Minimalist Design
 ======================================== */
 
 .dourousi-minimal-layout {
-  --minimal-primary: #0F172A;
-  --minimal-secondary: #475569;
-  --minimal-accent: #2563EB;
-  --minimal-accent-hover: #1D4ED8;
+  /* Utilise les couleurs personnalisables de l'utilisateur */
+  --minimal-primary: var(--dourousi-color-main, #0F172A);
+  --minimal-secondary: var(--dourousi-color-secondary, #475569);
+  --minimal-accent: var(--dourousi-color-main, #2563EB);
+  --minimal-accent-hover: var(--dourousi-color-secondary, #1D4ED8);
   --minimal-bg: #FFFFFF;
-  --minimal-bg-alt: #F8FAFC;
+  --minimal-bg-alt: var(--dourousi-color-background, #F8FAFC);
   --minimal-border: #E2E8F0;
   --minimal-border-light: #F1F5F9;
 
-  --minimal-text-primary: #0F172A;
+  --minimal-text-primary: var(--dourousi-color-text, #0F172A);
   --minimal-text-secondary: #64748B;
   --minimal-text-muted: #94A3B8;
 
