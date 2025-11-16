@@ -1,987 +1,943 @@
-.wii-hero-section {
+/*
+==========================================
+DOUROUSI 2.0 - GLASSMORPHISM LAYOUT
+Modern 2026 Design with Glass Effects
+==========================================
+*/
+
+/* ========================================
+   1. RESET & BASE STYLES
+======================================== */
+
+.dourousi-glass-layout {
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --glass-backdrop: blur(20px);
+
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-light: #718096;
+  --text-white: #ffffff;
+
+  --border-radius-sm: 12px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 32px;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-xxl: 4rem;
+
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dourousi-glass-layout * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   2. HERO SECTION - GLASSMORPHISM
+======================================== */
+
+.glass-hero-wrapper {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  padding: var(--spacing-xxl) var(--spacing-md);
+  margin: 0 0 var(--spacing-xl) 0;
+}
+
+.glass-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.8) 0%,
+    rgba(118, 75, 162, 0.8) 100%
+  );
+  backdrop-filter: brightness(0.7);
+  z-index: 1;
+}
+
+.glass-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+.glass-hero-content {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Meta Badges */
+.glass-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.glass-badges-row {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.glass-badge:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.glass-badge i {
+  font-size: 1rem;
+}
+
+.glass-badge-difficulty {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.glass-badge-complete {
+  background: rgba(72, 187, 120, 0.3);
+  border-color: rgba(72, 187, 120, 0.5);
+}
+
+.glass-badge-progress {
+  background: rgba(237, 137, 54, 0.3);
+  border-color: rgba(237, 137, 54, 0.5);
+}
+
+/* Hero Title */
+.glass-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-white);
+  margin: 0 0 var(--spacing-md) 0;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Excerpt with Glass Effect */
+.glass-excerpt {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.glass-excerpt p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Meta Info */
+.glass-meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+}
+
+.glass-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.glass-meta-item i {
+  width: 1.25rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.glass-meta-item strong {
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.glass-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--border-radius-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: var(--transition-smooth);
+}
+
+.glass-btn:hover::before {
+  left: 100%;
+}
+
+.glass-btn-primary {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-white);
+}
+
+.glass-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.glass-btn-secondary {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-white);
+}
+
+.glass-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.glass-btn-outline {
+  background: transparent;
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  color: #667eea;
+}
+
+.glass-btn-outline:hover {
+  background: rgba(102, 126, 234, 0.1);
+  border-color: #667eea;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   3. CONTENT WRAPPER
+======================================== */
+
+.glass-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md) var(--spacing-xxl);
+}
+
+/* ========================================
+   4. GLASS CARDS (Universal Style)
+======================================== */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: var(--transition-smooth);
+  margin-bottom: var(--spacing-lg);
+}
+
+.glass-card:hover {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  padding-left: 10%;
-  padding-right: 10%;
-  padding-top: 8%;
-  padding-bottom: 8%;
-  background-color: var(--dourousi-color-main);
-  border-radius: 0 0 40px 40px;
-  color: var(--dourousi-color-text);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid rgba(102, 126, 234, 0.1);
 }
 
-.wii-dourousi-thumbnail {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.wii-hero-left {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.wii-hero-left h1 {
-  margin-top: 30px;
-  color: var(--dourousi-color-text);
-}
-
-.wii-dourousi-thumbnail img {
-  width: 50%;
-  height: auto;
-  border-radius: 8px;
-}
-
-.wii-hero-right {
-  width: 100%;
-}
-
-.wii-dourousi-badge {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 5px 15px;
-  border: 1px solid white;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: bold;
-}
-
-.wii-dourousi-excerpt {
-  margin-top: 20px;
-  font-size: 1rem;
-  line-height: 1.6;
-  max-width: 800px;
-}
-
-.wii-hero-meta {
+.glass-card-header h2 {
   display: flex;
   align-items: center;
-  margin-top: 10px;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.wii-link {
-  margin-top: 30px;
+.glass-card-header h2 i {
+  color: #667eea;
+  font-size: 1.25rem;
 }
 
-.wii-author {
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-bottom: 0;
-  font-style: italic;
-  border-right: 1px solid white;
+/* ========================================
+   5. PLAYER SECTION
+======================================== */
+
+.glass-player-section {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
 }
 
-.wii-book {
-  padding-left: 10px;
-  padding-right: 10px;
-  font-style: italic;
-  padding-bottom: 0;
+/* Progress Card */
+.glass-progress-card {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
 }
 
-
-.wii-link {
-  gap: 10px;
-}
-
-.wii-hero-meta a {
+.glass-duration {
   display: inline-flex;
   align-items: center;
-  text-decoration: none;
-  color: var(--dourousi-color-text);
-  padding: 8px 15px;
-  border: 1px solid white;
-  border-radius: 30px;
-  font-weight: 500;
-  transition: all 0.3s ease;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: var(--border-radius-md);
+  color: #667eea;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
-.wii-hero-meta a:hover {
-  background-color: var(--dourousi-color-text-hover);
-}
-
-.wii-icon {
-  margin-right: 8px;
-  font-size: 1.2rem;
-}
-
-
-
-
-.dourousi-progress {}
-
-.progress-bar {
-  background: #eee;
-  border-radius: 10px;
-  overflow: hidden;
+.glass-progress-bar {
   height: 12px;
-  width: 100%;
+  background: rgba(102, 126, 234, 0.15);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: var(--spacing-sm);
 }
 
-.progress-fill {
-  background: VAR(--dourousi-color-secondary);
+.glass-progress-bar .progress-fill {
   height: 100%;
-  width: 0%;
-  transition: width 0.4s ease;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.glass-progress-bar .progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .progress-text {
-  font-size: 14px;
-  margin-top: 6px;
-  color: var(--dourousi-color-text);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
   font-weight: 500;
 }
 
-
-
-
-
-/* Styles pour la section des chapitres audio */
-
-
-.wii-dourousi-chapters H2 {
-  color: var(--dourousi-color-text);
+.progress-count {
+  color: #667eea;
+  font-weight: 700;
+  font-size: 1.125rem;
 }
 
-.wii-dourousi-chapters {
-  color: var(--dourousi-color-text);
-  margin-top: 5%;
-  margin-left: 10%;
-  margin-right: 10%;
-  padding-top: 3%;
-  padding-left: 3%;
-  padding-right: 3%;
-  background: var(--dourousi-color-main);
-  border-radius: 10px 10px 0 0;
+/* Audio Card */
+.glass-audio-card {
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
 }
 
-
-/* Style de chaque élément de la liste */
-.dourousi-chapter {
-  padding: 20px 25px;
+.glass-audio-header {
   display: flex;
-  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.glass-audio-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
   align-items: center;
-  transition: background-color 0.3s ease, border-left 0.3s ease;
+  justify-content: center;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  border-radius: var(--border-radius-md);
+  color: white;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
 }
 
-
-
-/* Ajoute un effet au survol */
-.dourousi-chapter:hover {
-  background-color: #f1f3f5;
-  border-left: 4px solid var(--dourousi-color-main);
-  cursor: pointer;
+.glass-audio-title {
+  flex: 1;
 }
 
-/* Style du lien du chapitre */
-.dourousi-chapter .chapter-link {
-  text-decoration: none;
-  color: var(--dourousi-color-text);
+.glass-audio-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-light);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.glass-audio-title h3 {
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  flex-grow: 1;
-  /* Permet au lien d'occuper l'espace restant */
-  transition: color 0.2s ease;
-  display: block;
-  /* Important pour que l'icône pseudo-élément fonctionne */
+  color: var(--text-primary);
+  line-height: 1.4;
 }
 
-/* Style du lien du chapitre au survol */
-.dourousi-chapter .chapter-link:hover {
-  color: var(--dourousi-color-main);
+.glass-audio-player {
+  margin-top: var(--spacing-md);
 }
 
+.glass-audio-player .plyr {
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
 
+/* ========================================
+   6. CHAPTERS LIST
+======================================== */
 
-/* Styles pour la case à cocher */
-.chapter-complete-label {
-  background: var(--dourousi-color-main);
-  padding: 10px;
-  border-radius: 25px;
+.glass-chapters-card {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.08) 0%, rgba(245, 87, 108, 0.08) 100%);
+}
 
+.glass-chapter-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: rgba(245, 87, 108, 0.1);
+  border-radius: var(--border-radius-md);
+  color: #f5576c;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.glass-chapters-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.glass-chapter-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: var(--dourousi-color-text);
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-smooth);
   cursor: pointer;
-  white-space: nowrap;
-  /* Empêche le texte de se briser sur plusieurs lignes */
 }
 
-.chapter-complete-label:hover {
-  transform: translateY(-2px);
+.glass-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.chapter-done {
-  display: none;
+.glass-chapter-item.active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+  border-color: rgba(102, 126, 234, 0.3);
 }
 
-.chapter-done+span {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--dourousi-color-text);
+.glass-chapter-main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+}
+
+.glass-chapter-number {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
   border-radius: 50%;
-  position: relative;
-  transition: all 0.3s ease;
+  font-weight: 700;
+  font-size: 0.95rem;
   flex-shrink: 0;
 }
 
-.chapter-done:checked+span {
-  background-color: var(--dourousi-color-main);
-  border-color: var(--dourousi-color-text);
-}
-
-.chapter-done:checked+span::after {
-  content: "✔";
-  color: #fff;
-  font-size: 14px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -55%);
-}
-
-/* Ajustements pour les petits écrans */
-@media (max-width: 600px) {
-  .dourousi-chapter {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 15px;
-  }
-
-  .chapter-complete-label {
-    margin-top: 10px;
-    font-size: 0.7rem;
-    gap: 5px;
-    padding: 0px 10px;
-    border-radius: 2px;
-  }
-
-  .dourousi-chapter .chapter-link {
-    font-size: 1rem;
-  }
-}
-
-
-
-
-
-
-
-
-
-
-
-/* Lecteur audio principal */
-
-
-.custom-audio {
-
-  display: contents;
-}
-
-/* Styles pour le lecteur audio Plyr */
-.plyr--audio {
-  --plyr-control-icon-size: 30px;
-  /* taille des icônes */
-  --plyr-color-main: var(--dourousi-color-secondary);
-  /* couleur accent (progress, boutons actifs, etc.) */
-  --plyr-audio-controls-background: var(--dourousi-color-background);
-  --plyr-audio-control-color: var(--dourousi-color-text-audio);
-}
-
-.plyr--audio .plyr__controls {
-  padding: 0px !important;
-}
-
-
-
-
-/* Conteneur principal pour le titre et le lecteur */
-.custom-audio-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  /* Pour espacer le titre et le lecteur */
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: var(--dourousi-color-background);
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-  z-index: 9999;
-}
-
-/* Style de la div du titre */
-.current-chapter-title {
-  display: flex;
-  justify-content: center;
-  padding: 20px;
-  padding-bottom: 0;
-  flex-basis: 20%;
-  font-size: 1.2em;
-  font-weight: bold;
-  background: var(--dourousi-color-secondary);
-  color: var(--dourousi-color-text-audio);
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Nouvelles règles pour l'élément p */
-.current-chapter-title p {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-grow: 1;
-  /* Permet au p de prendre tout l'espace disponible */
-  text-align: center;
-  /* Centre le texte si nécessaire */
-}
-
-/* Ajustement pour le lecteur audio dans le nouveau conteneur */
-.custom-audio {
-  flex-grow: 1;
-}
-
-/* Styles pour le lecteur audio Plyr */
-.plyr--audio {
-  width: 100%;
-}
-
-/* Règle pour les petits écrans */
-@media (max-width: 768px) {
-  .custom-audio-container {
-    flex-direction: column;
-
-  }
-
-  #current-title-display {
-    padding: 0;
-  }
-
-  .current-chapter-title {
-    width: 100%;
-    padding: 10px;
-    font-size: 1em;
-  }
-  .chapter-done+span {
-    width: 8px;
-    height: 8px;
-    border: 1px solid var(--dourousi-color-text);
-  }
-  .chapter-done:checked+span::after {
-    font-size: 8px;
-  }
-}
-
-
-
-
-
-
-
-
-/* Liste des chapitres */
-.dourousi-chapters-list {
-  list-style: none;
-  padding-left: 10%;
-  padding-right: 10%;
-  margin: 0;
-
-
-}
-
-/* État par défaut */
-.dourousi-chapter {
-  margin-top: 0px;
-  border-left: 4px solid transparent;
-  transition: background 0.3s ease, border 0.3s ease;
-  border-bottom: 1px solid #ddd;
-}
-
-/* État sélectionné */
-.dourousi-chapter.active {
-  background-color: #F1F3F5;
-  border-left: 4px solid var(--dourousi-color-main);
-  color: var(--dourousi-color-main);
-}
-
-/* Liens des chapitres */
-.dourousi-chapter .chapter-link {
-  display: block;
-  padding: 10px 15px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-  transition: background-color 0.3s, transform 0.2s;
-  cursor: pointer;
-}
-
-
-/* Hover / focus */
-.dourousi-chapter .chapter-link:hover,
-.dourousi-chapter .chapter-link:focus {
-
-  transform: translateX(3px);
-}
-
-/* Chapitre actif (lecture en cours) */
-.dourousi-chapter .chapter-link.active {
-  font-weight: 600;
-}
-
-.chapter-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-/* Chapitre actif (lecture en cours) */
-.chapter-title.active {
-  font-weight: 700;
-}
-
-/* Ajouter indicateur de lecture */
-.chapter-title::before {
-  content: '\1F507';
-  margin-right: 10px;
-  font-size: 16px;
-  color: white;
-}
-
-/* Chapitre actif (lecture en cours) */
-.chapter-title.active::before {
-  display: inline-block;
-  content: "\1F56A";
-  margin-right: 10px;
-  font-size: 32px;
-  color: var(--dourousi-color-main);
-  transform: rotate(180deg);
-}
-
-/* Chapitre actif (lecture en cours) */
-.chapter-title.active::before {
-  display: inline-block;
-  content: "\1F56A";
-  margin-right: 10px;
-  font-size: 24px;
-  color: var(--dourousi-color-main);
-  transform: rotate(180deg);
-  animation: pulseIcon 1.2s infinite ease-in-out;
-}
-
-/* Animation "pulse" */
-@keyframes pulseIcon {
-  0% {
-    transform: rotate(180deg) scale(1);
-  }
-
-  50% {
-    transform: rotate(183deg) scale(1.05);
-    /* petit zoom */
-  }
-
-  100% {
-    transform: rotate(180deg) scale(1);
-  }
-}
-
-
-/* Responsive */
-@media (max-width: 600px) {
-  .dourousi-chapter .chapter-link {
-    padding: 8px 12px;
-    font-size: 14px;
-  }
-}
-
-
-
-
-
-
-
-
-
-
-/* Styles pour les derniers cours */
-
-.dourousi-latest-courses {
-  margin-top: 40px;
-}
-
-.dourousi-cards-container {
-  display: flex;
-  gap: 20px;
-  justify-content: space-between;
-}
-
-.dourousi-card {
+.glass-chapter-info {
   flex: 1;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-  transition: transform 0.2s ease;
-}
-
-.dourousi-card:hover {
-  transform: translateY(-5px);
-}
-
-.dourousi-card img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.dourousi-card-title {
-  padding: 10px;
-  text-align: center;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Section globale */
-.dourousi-category-section {
-  padding: 40px 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  text-align: center;
-}
-
-.dourousi-category-section h2 {
-  color: var(--dourousi-color-text);
-  margin-bottom: 30px;
-  font-size: 2.2rem;
-  font-weight: 600;
-}
-
-/* Grille de catégories */
-.dourousi-category-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 25px;
-  /* Espace entre les cartes */
-}
-
-/* Carte de catégorie individuelle */
-.dourousi-card-content {
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  padding: 30px;
-  width: 100%;
-  max-width: 300px;
-  text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  gap: 0.5rem;
 }
 
-/* Effet de survol sur la carte */
-.dourousi-card-content:hover {
-  transform: translateY(-8px);
-  /* Légère levée */
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  /* Ombre plus prononcée */
-}
-
-/* Titre de la catégorie */
-.dourousi-card-content h3 {
-  color: var(--dourousi-color-main);
-  font-size: 1.5rem;
-  margin-bottom: 10px;
-  font-weight: 500;
-}
-
-/* Texte du nombre de cours */
-.dourousi-card-content p {
-  color: #6c757d;
-  font-size: 1rem;
-  margin-bottom: 20px;
-}
-
-/* Bouton "Voir la catégorie" */
-.dourousi-btn {
-  background-color: var(--dourousi-color-main);
-  color: #ffffff;
-  text-decoration: none;
-  padding: 12px 25px;
-  border-radius: 50px;
+.glass-chapter-info .chapter-title {
   font-weight: 600;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  display: inline-block;
-  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
-/* Effet de survol sur le bouton */
-.dourousi-btn:hover {
-  transform: translateY(-2px);
+.glass-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  background: rgba(102, 126, 234, 0.1);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  color: #667eea;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.glass-play-btn:hover {
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.glass-play-btn i {
+  font-size: 0.75rem;
+}
+
+/* Custom Checkbox */
+.glass-checkbox {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.glass-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.glass-checkmark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.glass-checkmark::after {
+  content: '';
+  position: absolute;
+  display: none;
+  left: 8px;
+  top: 4px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.glass-checkbox input:checked ~ .glass-checkmark {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+.glass-checkbox input:checked ~ .glass-checkmark::after {
+  display: block;
+}
+
+.glass-checkbox:hover .glass-checkmark {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* ========================================
+   7. DESCRIPTION SECTION
+======================================== */
+
+.glass-description-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.glass-content {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+
+.glass-content p {
+  margin-bottom: var(--spacing-md);
+}
+
+.glass-content h2,
+.glass-content h3,
+.glass-content h4 {
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.glass-content ul,
+.glass-content ol {
+  padding-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.glass-content li {
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ========================================
+   8. CATEGORIES SECTION
+======================================== */
+
+.glass-categories-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.glass-section-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.glass-section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.glass-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.glass-category-card {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  transition: var(--transition-smooth);
+}
+
+.glass-category-card:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  transform: translateY(-4px);
+}
+
+.glass-category-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--border-radius-md);
   color: white;
+  font-size: 2rem;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
 }
 
-/* Media Queries pour les petits écrans */
-@media (max-width: 768px) {
-  .dourousi-category-grid {
-    flex-direction: column;
+.glass-category-card h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.glass-category-count {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-md);
+}
+
+/* ========================================
+   9. NAVIGATION
+======================================== */
+
+.glass-navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.glass-nav-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  overflow: hidden;
+}
+
+.glass-nav-card:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.glass-nav-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius-sm);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.glass-nav-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.glass-nav-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #667eea;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.glass-nav-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.glass-nav-next {
+  flex-direction: row-reverse;
+}
+
+.glass-nav-next .glass-nav-content {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* ========================================
+   10. RESPONSIVE DESIGN
+======================================== */
+
+@media (min-width: 768px) {
+  .glass-hero-container {
+    grid-template-columns: 1fr;
+  }
+
+  .glass-player-section {
+    grid-template-columns: 1fr;
+  }
+
+  .glass-chapter-info {
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
   }
 }
 
+@media (min-width: 1024px) {
+  .glass-hero-wrapper {
+    padding: var(--spacing-xxl) var(--spacing-xl);
+  }
 
-/*Responsif*/
+  .glass-content-wrapper {
+    padding: 0 var(--spacing-xl) var(--spacing-xxl);
+  }
+}
 
-/* ========================= */
-/* RESPONSIVE HERO SECTION   */
-/* ========================= */
-@media (max-width: 992px) {
-  .wii-hero-section {
+@media (max-width: 767px) {
+  .glass-hero-wrapper {
+    min-height: auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .glass-title {
+    font-size: 2rem;
+  }
+
+  .glass-excerpt p {
+    font-size: 1rem;
+  }
+
+  .glass-actions {
     flex-direction: column;
-    text-align: center;
-    padding: 10% 5%;
   }
 
-  .wii-hero-left,
-  .wii-hero-right {
-    width: 100%;
-  }
-
-  .wii-dourousi-thumbnail img {
-    width: 70%;
-    /* un peu plus large sur tablette */
-  }
-}
-
-@media (max-width: 600px) {
-  .wii-hero-section {
-    padding: 15% 5%;
-    border-radius: 0 0 20px 20px;
-  }
-
-  .wii-dourousi-thumbnail img {
-    width: 90%;
-    /* plein écran sur mobile */
-  }
-
-  .wii-dourousi-excerpt {
-    font-size: 0.95rem;
-    line-height: 1.4;
-  }
-}
-
-/* ========================= */
-/* RESPONSIVE CHAPTER LIST   */
-/* ========================= */
-@media (max-width: 768px) {
-  .dourousi-chapters-list {
-    padding-left: 5%;
-    padding-right: 5%;
-  }
-  .wii-hero-left h1 {
-    font-size: 1.6rem;
-    line-height: 1.6rem;
-    margin-top: 20px;
-  }
-  .wii-hero-meta{
-    margin-top: 15px;
-    line-height: 16px;
-  }
-  .wii-icon{
-    font-size: 0.8rem;
-  }
-  .meta-difficulty{
-    margin-top: 20px !important;
-  }
-
-  .wii-dourousi-chapters {
-    margin-left: 5%;
-    margin-right: 5%;
-  }
-  .wii-hero-meta-top {
-    flex-direction: column; /* passe en colonne */
-    align-items: flex-start; /* aligne à gauche pour la lisibilité */
-  }
-
-  .wii-author,
-  .wii-book {
-    border-right: none; /* supprime les séparateurs verticaux */
-    padding: 5px 0;
-    font-size: 0.95rem;
-  }
-
-  .wii-hero-meta-top a {
+  .glass-btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .glass-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .glass-chapter-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+  }
+
+  .glass-checkbox {
+    align-self: flex-end;
+  }
+
+  .glass-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .glass-navigation {
+    grid-template-columns: 1fr;
+  }
+
+  .glass-nav-next .glass-nav-content {
+    align-items: flex-start;
+    text-align: left;
   }
 }
 
 @media (max-width: 480px) {
-  .dourousi-chapter {
-    padding: 12px;
+  .glass-hero-wrapper {
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  .glass-content-wrapper {
+    padding: 0 var(--spacing-sm) var(--spacing-lg);
+  }
+
+  .glass-card {
+    padding: var(--spacing-md);
+  }
+
+  .glass-audio-header {
+    flex-direction: column;
+  }
+
+  .glass-chapter-main {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .dourousi-chapter .chapter-link {
-    font-size: 0.95rem;
-  }
-
-}
-
-/* ========================= */
-/* RESPONSIVE LATEST COURSES */
-/* ========================= */
-@media (max-width: 992px) {
-  .dourousi-cards-container {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .dourousi-card {
-    flex: 1 1 calc(50% - 20px);
+    gap: var(--spacing-sm);
   }
 }
 
-@media (max-width: 600px) {
-  .dourousi-card {
-    flex: 1 1 100%;
+/* ========================================
+   11. ANIMATIONS & EFFECTS
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-
-/* ========================= */
-/* RESPONSIVE CATEGORY GRID  */
-/* ========================= */
-@media (max-width: 992px) {
-  .dourousi-category-grid {
-    gap: 15px;
-  }
-  .plyr--audio .plyr__controls {
-  padding: 10px !important;
-}
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
-@media (max-width: 600px) {
-  .dourousi-card-content {
-    max-width: 100%;
-    padding: 20px;
-  }
-
-  .dourousi-category-section h2 {
-    font-size: 1.6rem;
-  }
-}
-
-
-
-
-
-
-.dourousi-course-duration {
-  text-align: center;
-}
-
-.dourousi-course-duration strong {
-  color: var(--dourousi-color-text);
-}
-
-
-
-
-/* Style de chaque ligne (Difficulté et Catégories) */
-.course-meta-tags .meta-line {
-  margin: 0 0 8px 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  padding-bottom: 0;
-  display: flex;
-  /* Permet un alignement en ligne */
-  align-items: center;
-  flex-wrap: wrap;
-  /* Assure que les tags passent à la ligne si besoin */
-}
-
-.course-meta-tags strong {
-  font-weight: 700;
-  color: var(--dourousi-color-text, #343a40);
-  /* Utilise la couleur du texte */
-  margin-right: 10px;
-  flex-shrink: 0;
-  /* Empêche le titre de réduire sa taille */
-}
-
-/* Style général du badge (Tag) */
-.course-meta-tags .meta-tag {
-  display: inline-block;
-  padding: 4px 10px;
-  margin: 3px 5px 3px 0;
-  border-radius: 20px;
-  /* Bords très arrondis pour l'effet de tag */
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: capitalize;
-  transition: all 0.3s ease;
-}
-
-/* 🟢 Style spécifique pour les Tags de DIFFICULTÉ */
-.course-meta-tags .difficulty-tag {
-  /* Utilisation de la couleur secondaire pour mettre en avant la difficulté */
-  background-color: var(--dourousi-color-secondary, #ff9800);
-  color: #ffffff;
-  /* Texte blanc sur fond coloré */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.course-meta-tags .difficulty-tag:hover {
-  background-color: #e68900;
-  /* Assombrissement au survol */
-}
-
-/* 🟦 Style spécifique pour les Tags de CATÉGORIES */
-.course-meta-tags .category-tag {
-  /* Utilisation d'une couleur d'arrière-plan neutre ou de la couleur principale */
-  background-color: #f1f3f5;
-  color: #555;
-  border: 1px solid #e0e0e0;
-}
-
-.course-meta-tags .category-tag:hover {
-  background-color: #e9ecef;
-  color: var(--dourousi-color-main, #2b8a3e);
-}
-
-
-/* ==================================== */
-/* 1. Base et Mobile (Petits Écrans)    */
-/* ==================================== */
-
-.dourousi-navigation {
-    display: flex; /* Utilise Flexbox pour aligner les éléments */
-    flex-direction: column; /* Empile les liens précédent/suivant verticalement sur mobile */
-    gap: 15px; /* Espace entre les deux liens de navigation */
-    margin: 30px 0; /* Marge au-dessus et en dessous de la navigation */
-    padding: 15px;
-    border-top: 1px solid #eee; /* Petite séparation visuelle */
-    border-bottom: 1px solid #eee;
-}
-
-/* Style général pour les liens de navigation (précédent et suivant) */
-.dourousi-navigation a {
-    display: flex; /* Flexbox pour l'alignement interne (vignette + titre) */
-    align-items: center; /* Centre verticalement la vignette et le texte */
-    text-decoration: none; /* Enlève le soulignement par défaut */
-    color: #333; /* Couleur de texte sombre */
-    padding: 10px;
-    border: 1px solid #ddd; /* Bordure légère */
-    border-radius: 8px; /* Coins légèrement arrondis */
-    transition: background-color 0.3s, border-color 0.3s; /* Transition fluide pour l'interaction */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Petite ombre subtile */
-}
-
-.dourousi-navigation a:hover,
-.dourousi-navigation a:focus {
-    background-color: #f9f9f9; /* Changement de couleur au survol/focus */
-    border-color: #ccc;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Style de la vignette (thumbnail) */
-.dourousi-nav-thumb {
-    width: 60px; /* Taille fixe pour la vignette */
-    height: 60px;
-    object-fit: cover; /* Assure que l'image couvre la zone sans déformation */
-    border-radius: 4px; /* Coins légèrement arrondis pour la vignette */
-    flex-shrink: 0; /* Empêche l'image de rétrécir */
-}
-
-/* Style du texte (titre) */
-.dourousi-navigation span {
-    font-weight: 600;
-    line-height: 1.3;
-    flex-grow: 1; /* Permet au titre de prendre l'espace restant */
-}
-
-/* Disposition spécifique pour le lien "Précédent" */
-.dourousi-prev {
-    justify-content: flex-start; /* Alignement vers la gauche */
-    text-align: left;
-}
-
-.dourousi-prev .dourousi-nav-thumb {
-    margin-right: 10px; /* Espace entre l'image et le texte */
-    order: 1; /* Ordre: 1. Vignette */
-}
-
-.dourousi-prev span {
-    margin-right: 10px; /* Espace avant le texte */
-    order: 2; /* Ordre: 2. Texte */
-}
-
-/* Disposition spécifique pour le lien "Suivant" */
-.dourousi-next {
-    justify-content: flex-end; /* Alignement vers la droite */
-    text-align: right;
-}
-
-.dourousi-next .dourousi-nav-thumb {
-    margin-left: 10px; /* Espace entre le texte et l'image */
-    order: 2; /* Ordre: 2. Vignette */
-}
-
-.dourousi-next span {
-    margin-left: 10px; /* Espace après le texte */
-    order: 1; /* Ordre: 1. Texte */
-}
-
-
-/* ==================================== */
-/* 2. Desktop (Grands Écrans)           */
-/* ==================================== */
-
-@media (min-width: 768px) {
-    .dourousi-navigation {
-        flex-direction: row; /* Met les liens côte à côte sur desktop */
-        justify-content: space-between; /* Les écarte l'un de l'autre */
-        padding: 20px 0;
-        border-left: none;
-        border-right: none;
-    }
-    
-    .dourousi-navigation a {
-        max-width: 48%; /* Chaque lien prend un peu moins de la moitié de la largeur */
-    }
-    
-    .dourousi-next .dourousi-nav-thumb,
-    .dourousi-prev .dourousi-nav-thumb {
-        width: 80px; /* On augmente légèrement la taille de la vignette */
-        height: 80px;
-    }
-    
-    .dourousi-next span {
-        text-align: right;
-    }
-    
-    .dourousi-prev span {
-        text-align: left;
-    }
+/* Focus states for accessibility */
+.glass-btn:focus-visible,
+.glass-chapter-item:focus-visible,
+.glass-nav-card:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
 }

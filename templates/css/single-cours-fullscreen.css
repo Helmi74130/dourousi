@@ -1,246 +1,871 @@
-/* ============================
-   HERO SECTION MODERNE
-============================ */
-.wii-hero-section {
+/*
+==========================================
+DOUROUSI 2.0 - BOLD GRADIENT LAYOUT
+Modern 2026 Vibrant Design with Gradients
+==========================================
+*/
+
+/* ========================================
+   1. VARIABLES & ANIMATIONS
+======================================== */
+
+.dourousi-gradient-layout {
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+
+  --grad-text: #1a1a2e;
+  --grad-text-light: #4a5568;
+  --grad-text-muted: #718096;
+  --grad-bg: #ffffff;
+  --grad-bg-alt: #f7fafc;
+
+  --grad-radius: 20px;
+  --grad-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  --grad-shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes eq-bounce {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+
+/* ========================================
+   2. HERO GRADIENT SECTION
+======================================== */
+
+.gradient-hero {
   position: relative;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background-image: url(''); /* ton image dynamique via PHP */
+  overflow: hidden;
+  padding: 2rem;
+  background: var(--gradient-primary);
+}
+
+.gradient-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-primary);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+  z-index: 1;
+}
+
+.gradient-hero[style*="--bg-image"] .gradient-hero-bg {
+  background-image: var(--bg-image);
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
-  color: #fff;
-  text-align: center;
-  overflow: hidden;
+  opacity: 0.3;
 }
 
-/* Overlay sombre avec dégradé et effet léger de texture */
-.wii-hero-section::before {
-  content: "";
+.gradient-hero-bg::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.895), rgba(0, 0, 0, 0.689));
-  z-index: 0;
-  backdrop-filter: brightness(0.9);
-}
-
-/* Contenu centré */
-.wii-hero-content-wrapper {
-  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
   z-index: 2;
+}
+
+.gradient-hero-content {
+  position: relative;
+  z-index: 3;
   max-width: 900px;
-  padding: 0 2rem;
-  animation: fadeInUp 1s ease forwards;
+  text-align: center;
+  animation: float 6s ease-in-out infinite;
 }
 
-/* Animation légère du contenu */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Texte du titre avec effet “glassy” moderne */
-.wii-course-details h1 {
-  font-size: 3rem;
-  line-height: 1.2;
-  font-weight: 800;
-  margin-bottom: 1rem;
-  color: #fff;
-  display: inline-block;
-}
-
-/* Extrait avec effet “glass” */
-.wii-dourousi-excerpt p {
-  font-size: 1.25rem;
+/* Tags & Badges */
+.gradient-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 2rem;
-  color: #e0e7ff;
-  background: rgba(0,0,0,0.25);
-  padding: 1rem 1.5rem;
-  border-radius: 1rem;
-  backdrop-filter: blur(10px);
-  display: inline-block;
 }
 
-/* CTA modernes */
-.wii-link a {
+.gradient-tag {
+  padding: 0.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gradient-badge {
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gradient-badge-complete {
+  background: var(--gradient-success);
+}
+
+.gradient-badge-progress {
+  background: var(--gradient-secondary);
+}
+
+/* Hero Title */
+.gradient-hero-title {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: white;
+  margin: 0 0 1.5rem 0;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.02em;
+}
+
+.gradient-hero-lead {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0 0 2.5rem 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Meta Pills */
+.gradient-meta-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.gradient-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 1rem 2rem;
-  background: var(--dourousi-color-main);
-  color: var(--dourousi-color-text);
-  font-weight: 600;
-  border-radius: 2rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 100px;
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gradient-pill:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.gradient-pill-icon {
+  font-size: 1.25rem;
+}
+
+/* CTA Buttons */
+.gradient-cta-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.gradient-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  border-radius: 100px;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-  transition: all 0.3s ease;
-}
-
-.wii-link a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-}
-
-/* Meta tags badges glass */
-.meta-tag,
-.wii-dourousi-badge {
-  display: inline-block;
-  margin: 0.25rem 0.5rem 0.25rem 0;
-  padding: 0.4rem 0.8rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(5px);
-  color: #fff;
-}
-.wii-badge-complet{
-  background: rgb(125, 173, 54);
-  color: black;
-}
-
-
-/* ============================
-   PLAYER SECTION
-============================ */
-.wii-course-player-section {
-  padding: 4rem 2rem;
-  background: #f9fafb;
-}
-
-.dourousi-course-duration p {
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.dourousi-progress {
-  margin: 1.5rem 0;
-}
-
-.progress-bar {
-  background: #e5e7eb;
-  border-radius: 999px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
   overflow: hidden;
-  height: 10px;
 }
 
-.progress-fill {
-  background: var(--dourousi-color-secondary);
+.gradient-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
   height: 100%;
-  width: 0%;
-  transition: width 0.4s ease-in-out;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
 }
 
-.progress-text {
-  font-size: 0.9rem;
-  margin-top: 0.5rem;
-  color: #6b7280;
+.gradient-btn:hover::before {
+  left: 100%;
 }
 
-/* Chapitres */
-.dourousi-chapters-list {
-  margin-top: 2rem;
-  list-style: none;
-  padding: 0;
+.gradient-btn-primary {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.dourousi-chapter {
+.gradient-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.gradient-btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.gradient-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.gradient-btn-icon {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Scroll Indicator */
+.gradient-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: float 3s ease-in-out infinite;
+}
+
+.gradient-scroll-arrow {
+  width: 24px;
+  height: 24px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg);
+  animation: float 2s ease-in-out infinite;
+}
+
+/* ========================================
+   3. MAIN CONTAINER
+======================================== */
+
+.gradient-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .gradient-container {
+    padding: 6rem 2rem;
+  }
+}
+
+/* ========================================
+   4. GRADIENT CARDS
+======================================== */
+
+.gradient-card {
+  position: relative;
+  background: white;
+  border-radius: var(--grad-radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--grad-shadow);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gradient-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--grad-shadow-lg);
+}
+
+.gradient-card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+  animation: pulse-glow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gradient-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Progress Card */
+.gradient-card-progress {
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+}
+
+.gradient-progress-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 1rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 1.5rem;
 }
 
-.dourousi-chapter:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+.gradient-progress-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--grad-text);
+  margin: 0;
 }
 
-.chapter-title {
+.gradient-progress-nums {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--grad-text-muted);
+}
+
+.gradient-progress-nums .progress-count {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.5rem;
+}
+
+.gradient-progress-bar {
+  position: relative;
+  height: 16px;
+  background: #e2e8f0;
+  border-radius: 100px;
+  overflow: visible;
+}
+
+.gradient-progress-bar .progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: 100px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+.gradient-progress-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  border-radius: 100px 100px 0 0;
+  pointer-events: none;
+}
+
+/* Player Card */
+.gradient-card-player {
+  background: linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%);
+}
+
+.gradient-player-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.gradient-player-visual {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.gradient-player-disc {
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-accent);
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(79, 172, 254, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+.gradient-player-eq {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+}
+
+.gradient-player-eq span {
+  width: 3px;
+  background: white;
+  border-radius: 100px;
+  animation: eq-bounce 0.8s ease-in-out infinite;
+}
+
+.gradient-player-eq span:nth-child(1) { animation-delay: 0s; }
+.gradient-player-eq span:nth-child(2) { animation-delay: 0.2s; }
+.gradient-player-eq span:nth-child(3) { animation-delay: 0.4s; }
+.gradient-player-eq span:nth-child(4) { animation-delay: 0.6s; }
+
+.gradient-player-meta {
+  flex: 1;
+}
+
+.gradient-player-label {
+  display: block;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--grad-text-muted);
+  margin-bottom: 0.5rem;
 }
 
-/* ============================
-   CATEGORY SECTION
-============================ */
-.dourousi-category-section {
-  padding: 4rem 2rem;
-  background: #fff;
+.gradient-player-meta h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--grad-text);
+  margin: 0;
+  line-height: 1.4;
 }
 
-.dourousi-category-grid {
+.gradient-player-wrapper {
+  margin-top: 1.5rem;
+}
+
+.gradient-player-wrapper .plyr {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ========================================
+   5. CHAPTERS SECTION
+======================================== */
+
+.gradient-chapters-section {
+  margin-top: 3rem;
+}
+
+.gradient-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.gradient-heading-text {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-heading-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 1rem;
+  background: var(--gradient-primary);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 100px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Chapters Grid */
+.gradient-chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.gradient-chapter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: var(--grad-radius);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.gradient-chapter-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gradient-chapter-card:hover .gradient-chapter-bg {
+  opacity: 0.05;
+}
+
+.gradient-chapter-card:hover {
+  border-color: #667eea;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+}
+
+.gradient-chapter-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-primary);
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 800;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+.gradient-chapter-card h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--grad-text);
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.gradient-chapter-check {
+  position: relative;
+  cursor: pointer;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.gradient-chapter-check input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.gradient-checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gradient-chapter-check input:checked ~ .gradient-checkmark {
+  background: var(--gradient-success);
+  box-shadow: 0 4px 12px rgba(67, 233, 123, 0.4);
+}
+
+.gradient-chapter-check:hover .gradient-checkmark {
+  transform: scale(1.1);
+}
+
+/* ========================================
+   6. CONTENT SECTION
+======================================== */
+
+.gradient-content-section {
+  margin-bottom: 4rem;
+}
+
+.gradient-content {
+  background: white;
+  border-radius: var(--grad-radius);
+  padding: 2.5rem;
+  box-shadow: var(--grad-shadow);
+  color: var(--grad-text-light);
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+
+.gradient-content p {
+  margin-bottom: 1.5rem;
+}
+
+.gradient-content h2,
+.gradient-content h3,
+.gradient-content h4 {
+  color: var(--grad-text);
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.gradient-content ul,
+.gradient-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   7. CATEGORIES SECTION
+======================================== */
+
+.gradient-categories-section {
+  margin-bottom: 4rem;
+}
+
+.gradient-categories-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
-.dourousi-card-content {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+.gradient-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 2rem;
-  border-radius: 1.5rem;
-  text-align: center;
-  transition: all 0.3s ease;
-}
-
-.dourousi-card-content:hover {
-  background: #f3f4f6;
-  transform: translateY(-4px);
-}
-
-.dourousi-card-content h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.8rem;
-}
-
-.dourousi-btn {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.7rem 1.2rem;
-  background: var(--dourousi-color-main);
-  color: var(--dourousi-color-text);
-  border-radius: 0.75rem;
-  font-weight: 600;
+  background: white;
+  border-radius: var(--grad-radius);
   text-decoration: none;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.dourousi-btn:hover {
-  color: var(--dourousi-color-main);
-  color: var(--dourousi-color-text);
+.gradient-category-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
+  transition: height 0.4s;
 }
 
-/* ============================
-   NAVIGATION
-============================ */
-.dourousi-navigation {
-  display: flex;
-  justify-content: space-between;
-  padding: 3rem 2rem;
-  background: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+.gradient-category-card:hover .gradient-category-bg {
+  height: 100%;
+  opacity: 0.1;
 }
 
-.dourousi-navigation a {
-  display: flex;
+.gradient-category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.gradient-category-content {
+  position: relative;
+  z-index: 2;
+}
+
+.gradient-category-card h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--grad-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.gradient-category-card p {
+  font-size: 1rem;
+  color: var(--grad-text-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+.gradient-category-icon {
+  display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: #060606;
-  transition: color 0.3s ease;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 50%;
+  transition: all 0.3s;
 }
 
+.gradient-category-card:hover .gradient-category-icon {
+  transform: rotate(45deg);
+}
+
+/* ========================================
+   8. NAVIGATION
+======================================== */
+
+.gradient-navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.gradient-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  background: white;
+  border-radius: var(--grad-radius);
+  text-decoration: none;
+  box-shadow: var(--grad-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gradient-nav-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--grad-shadow-lg);
+}
+
+.gradient-nav-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-nav-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--grad-text);
+  line-height: 1.4;
+}
+
+.gradient-nav-next {
+  text-align: right;
+}
+
+/* ========================================
+   9. RESPONSIVE
+======================================== */
+
+@media (max-width: 767px) {
+  .gradient-hero {
+    min-height: auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .gradient-hero-title {
+    font-size: 2.5rem;
+  }
+
+  .gradient-meta-pills {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gradient-pill {
+    justify-content: center;
+  }
+
+  .gradient-cta-group {
+    flex-direction: column;
+  }
+
+  .gradient-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gradient-chapters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gradient-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gradient-player-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .gradient-content {
+    padding: 1.5rem;
+  }
+
+  .gradient-navigation {
+    grid-template-columns: 1fr;
+  }
+
+  .gradient-nav-next {
+    text-align: left;
+  }
+}
+
+/* ========================================
+   10. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.gradient-btn:focus-visible,
+.gradient-chapter-card:focus-visible,
+.gradient-nav-card:focus-visible,
+.gradient-category-card:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 4px;
+}
